@@ -6,7 +6,7 @@
 <h1 class="wp-block-heading has-text-align-center">Media Kit</h1>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer dui<br>tortor, porttitor ut enim non, iaculis sagittis dolor.</p>
 <!-- /wp:paragraph -->
 
