@@ -8,7 +8,7 @@
 <h3 class="wp-block-heading has-text-align-center">2.5M</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">Monthly Unique Visitors on 10up.com</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
@@ -18,7 +18,7 @@
 <h3 class="wp-block-heading has-text-align-center">7M</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">Monthly Page Views on 10up.com</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
@@ -28,7 +28,7 @@
 <h3 class="wp-block-heading has-text-align-center">646K</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">Facebook Followers</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
@@ -38,7 +38,7 @@
 <h3 class="wp-block-heading has-text-align-center">389K</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">Twitter Followers</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
@@ -48,7 +48,7 @@
 <h3 class="wp-block-heading has-text-align-center">72K</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">Instagram Followers</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>

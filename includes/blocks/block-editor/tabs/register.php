@@ -23,6 +23,27 @@ function register() {
 			]
 		);
 	}
+
+	add_action( 'enqueue_block_editor_assets', $n( 'enqueue_block_editor_assets' ) );
+}
+
+/**
+ * Add data the block editor script needs.
+ */
+function enqueue_block_editor_assets() {
+	/*
+	 * WordPress 7.2 reads the inner blocks template from the block type settings and
+	 * deprecates the `template` prop of InnerBlocks, which older versions still need.
+	 */
+	wp_add_inline_script(
+		'tenup-tabs-editor-script',
+		'window.publisherMediaKitTabs = ' . wp_json_encode(
+			[
+				'hasBlockTypeTemplates' => is_wp_version_compatible( '7.2' ),
+			]
+		) . ';',
+		'before'
+	);
 }
 
 /**

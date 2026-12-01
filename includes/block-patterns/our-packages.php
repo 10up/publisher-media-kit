@@ -6,7 +6,7 @@
 <h2 class="wp-block-heading has-text-align-center">Our Packages</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">This is body copy that explains what packages are and why you would choose one over a regular single ad placement. This should span no more than two to three lines.</p>
 <!-- /wp:paragraph -->
 
@@ -16,7 +16,7 @@
 <h3 class="wp-block-heading has-text-align-center">Package 1</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">You will air on 10up Digital Elements including: live streaming, pre roll on site &amp; banners on site.</p>
 <!-- /wp:paragraph -->
 
@@ -30,7 +30,7 @@
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
-<!-- wp:paragraph {"align":"center","className":"pmk-big-font"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}},"className":"pmk-big-font"} -->
 <p class="has-text-align-center pmk-big-font">Total Cost: $750K</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
@@ -40,7 +40,7 @@
 <h3 class="wp-block-heading has-text-align-center">Package 2</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">You will air on 10up Digital Elements including: live streaming, pre roll on site &amp; banners on site.</p>
 <!-- /wp:paragraph -->
 
@@ -54,7 +54,7 @@
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
-<!-- wp:paragraph {"align":"center","className":"pmk-big-font"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}},"className":"pmk-big-font"} -->
 <p class="has-text-align-center pmk-big-font">Total Cost: $1,500K</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
@@ -64,7 +64,7 @@
 <h3 class="wp-block-heading has-text-align-center">Package 3</h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center">You will air on 10up Digital Elements including: live streaming, pre roll on site &amp; banners on site.</p>
 <!-- /wp:paragraph -->
 
@@ -78,7 +78,7 @@
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
-<!-- wp:paragraph {"align":"center","className":"pmk-big-font"} -->
+<!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}},"className":"pmk-big-font"} -->
 <p class="has-text-align-center pmk-big-font">Total Cost: $2,500K</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>

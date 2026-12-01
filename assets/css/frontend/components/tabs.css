@@ -1,4 +1,5 @@
-body:not(.wp-admin) div.wp-block-group.pmk-tabs-table {
+/* Front end only. The editor canvas is an iframe without a .wp-admin body. */
+body:not(.wp-admin, .editor-styles-wrapper) div.wp-block-group.pmk-tabs-table {
 
 	& .tabs-header {
 		margin-bottom: var(--pmk-spacing-internal-medium);
