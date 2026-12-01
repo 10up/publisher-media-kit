@@ -25,26 +25,50 @@ function register() {
 	}
 
 	// Enqueue assets.
+	add_action( 'enqueue_block_editor_assets', $n( 'enqueue_block_editor_assets' ) );
 	add_action( 'enqueue_block_assets', $n( 'enqueue_block_assets' ) );
 }
 
 /**
- * Enqueue block assets.
+ * Enqueue the block editor script.
+ *
+ * The script registers the block and is only needed where the block editor is loaded.
  */
-function enqueue_block_assets() {
+function enqueue_block_editor_assets() {
 	$asset_file = include PUBLISHER_MEDIA_KIT_PATH . 'dist/blocks/tabs-block.asset.php';
 
 	wp_enqueue_script(
 		'publisher-media-kit-tabs-block',
-		PUBLISHER_MEDIA_KIT_URL . '/dist/blocks/tabs-block.js',
+		PUBLISHER_MEDIA_KIT_URL . 'dist/blocks/tabs-block.js',
 		$asset_file['dependencies'],
 		$asset_file['version'],
 		true
 	);
 
+	/*
+	 * WordPress 7.2 reads the inner blocks template from the block type settings and
+	 * deprecates the `template` prop of InnerBlocks, which older versions still need.
+	 */
+	wp_add_inline_script(
+		'publisher-media-kit-tabs-block',
+		'window.publisherMediaKitTabs = ' . wp_json_encode(
+			[
+				'hasBlockTypeTemplates' => is_wp_version_compatible( '7.2' ),
+			]
+		) . ';',
+		'before'
+	);
+}
+
+/**
+ * Enqueue block assets for the front end and the editor canvas.
+ */
+function enqueue_block_assets() {
+	$asset_file = include PUBLISHER_MEDIA_KIT_PATH . 'dist/blocks/tabs-block.asset.php';
+
 	wp_enqueue_style(
 		'publisher-media-kit-tabs-block',
-		PUBLISHER_MEDIA_KIT_URL . '/dist/blocks/tabs-block.css',
+		PUBLISHER_MEDIA_KIT_URL . 'dist/blocks/tabs-block.css',
 		[],
 		$asset_file['version']
 	);

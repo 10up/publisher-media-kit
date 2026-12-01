@@ -16,6 +16,7 @@ import edit from './edit';
 import save from './save';
 import metadata from './block.json';
 import transforms from './transforms';
+import template from './template';
 
 const { name } = metadata;
 
@@ -66,5 +67,7 @@ export default {
 		edit,
 		save,
 		transforms,
+		template,
+		templateInsertUpdatesSelection: true,
 	},
 };
