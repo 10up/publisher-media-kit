@@ -17,32 +17,12 @@ function register() {
 
 	if ( function_exists( 'register_block_type_from_metadata' ) ) {
 		register_block_type_from_metadata(
-			PUBLISHER_MEDIA_KIT_BLOCKS_PATH . '/tabs-item', // this is the directory where the block.json is found.
+			PUBLISHER_MEDIA_KIT_PATH . 'dist/blocks/block-editor/tabs-item', // this is the directory where the block.json is found.
 			[
 				'render_callback' => $n( 'render_tabs_item_block_callback' ),
 			]
 		);
 	}
-
-	// Enqueue assets.
-	add_action( 'enqueue_block_editor_assets', $n( 'enqueue_block_editor_assets' ) );
-}
-
-/**
- * Enqueue the block editor script.
- *
- * The script registers the block and is only needed where the block editor is loaded.
- */
-function enqueue_block_editor_assets() {
-	$asset_file = include PUBLISHER_MEDIA_KIT_PATH . 'dist/blocks/tabs-item-block.asset.php';
-
-	wp_enqueue_script(
-		'publisher-media-kit-tabs-item-block',
-		PUBLISHER_MEDIA_KIT_URL . 'dist/blocks/tabs-item-block.js',
-		$asset_file['dependencies'],
-		$asset_file['version'],
-		true
-	);
 }
 
 /**

@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "tenup/tabs-item",
+	"editorScript": "file:./register.js",
 	"attributes":{
 		"header": {
 			"type": "string"
