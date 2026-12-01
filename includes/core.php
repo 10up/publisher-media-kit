@@ -24,7 +24,7 @@ function setup() {
 	add_action( 'wp_enqueue_scripts', $n( 'scripts' ) );
 	add_action( 'wp_enqueue_scripts', $n( 'styles' ) );
 	add_action( 'admin_enqueue_scripts', $n( 'admin_scripts' ) );
-	add_action( 'admin_enqueue_scripts', $n( 'admin_styles' ) );
+	add_action( 'enqueue_block_assets', $n( 'admin_styles' ) );
 
 	// Hook to allow async or defer on asset loading.
 	add_filter( 'script_loader_tag', $n( 'script_loader_tag' ), 10, 2 );
@@ -219,7 +219,7 @@ function script_url( $script, $context ) {
 		return new WP_Error( 'invalid_enqueue_context', 'Invalid $context specified in PublisherMediaKit script loader.' );
 	}
 
-	return PUBLISHER_MEDIA_KIT_URL . "dist/js/${script}.js";
+	return PUBLISHER_MEDIA_KIT_URL . "dist/js/{$script}.js";
 }
 
 /**
@@ -236,7 +236,7 @@ function style_url( $stylesheet, $context ) {
 		return new WP_Error( 'invalid_enqueue_context', 'Invalid $context specified in PublisherMediaKit stylesheet loader.' );
 	}
 
-	return PUBLISHER_MEDIA_KIT_URL . "dist/css/${stylesheet}.css";
+	return PUBLISHER_MEDIA_KIT_URL . "dist/css/{$stylesheet}.css";
 }
 
 /**
@@ -319,11 +319,19 @@ function styles() {
 }
 
 /**
- * Enqueue styles for admin.
+ * Enqueue styles for the block editor.
+ *
+ * Hooked to `enqueue_block_assets` so the styles are added to the editor canvas,
+ * which is an iframe. Styles enqueued with `admin_enqueue_scripts` only reach the
+ * canvas through a compatibility layer that logs a warning.
  *
  * @return void
  */
 function admin_styles() {
+
+	if ( ! is_admin() ) {
+		return;
+	}
 
 	wp_enqueue_style(
 		'publisher_media_kit_shared',

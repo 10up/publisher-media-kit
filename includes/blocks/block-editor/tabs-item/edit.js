@@ -1,9 +1,10 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /**
  * Wordpress dependencies
  */
 /* eslint-disable import/no-extraneous-dependencies */
 import { __ } from '@wordpress/i18n';
-import { InnerBlocks, RichText } from '@wordpress/block-editor';
+import { InnerBlocks, RichText, useBlockProps } from '@wordpress/block-editor';
 import { compose } from '@wordpress/compose';
 import { withSelect } from '@wordpress/data';
 import { applyFilters } from '@wordpress/hooks';
@@ -30,10 +31,11 @@ const TabsItemEdit = (props) => {
 		attributes: { header },
 	} = props;
 
+	const blockProps = useBlockProps();
 	const classes = isSelected || hasSelectedInnerBlock() ? 'tab-content is-active' : 'tab-content';
 
 	return (
-		<>
+		<div {...blockProps}>
 			<FilterableTabsItemHeader blockProps={props} />
 			<div className={classes}>
 				<div
@@ -55,7 +57,6 @@ const TabsItemEdit = (props) => {
 				</div>
 
 				<InnerBlocks
-					templateInsertUpdatesSelection
 					__experimentalCaptureToolbars
 					allowedBlocks={applyFilters('tenup.tabs.allowedBlocks', true, name)}
 					renderAppender={() => (
@@ -70,7 +71,7 @@ const TabsItemEdit = (props) => {
 				/>
 			</div>
 			<FilterableTabsItemFooter blockProps={props} />
-		</>
+		</div>
 	);
 };
 

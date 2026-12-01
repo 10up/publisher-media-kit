@@ -1,4 +1,5 @@
-.wp-admin .wp-block-group.pmk-stats .wp-block-column {
+.wp-admin .wp-block-group.pmk-stats .wp-block-column,
+.editor-styles-wrapper .wp-block-group.pmk-stats .wp-block-column {
 	margin: var(--pmk-spacing-10);
 }
 

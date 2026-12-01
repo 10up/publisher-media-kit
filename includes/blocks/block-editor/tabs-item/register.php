@@ -25,18 +25,20 @@ function register() {
 	}
 
 	// Enqueue assets.
-	add_action( 'enqueue_block_assets', $n( 'enqueue_block_assets' ) );
+	add_action( 'enqueue_block_editor_assets', $n( 'enqueue_block_editor_assets' ) );
 }
 
 /**
- * Enqueue block assets.
+ * Enqueue the block editor script.
+ *
+ * The script registers the block and is only needed where the block editor is loaded.
  */
-function enqueue_block_assets() {
+function enqueue_block_editor_assets() {
 	$asset_file = include PUBLISHER_MEDIA_KIT_PATH . 'dist/blocks/tabs-item-block.asset.php';
 
 	wp_enqueue_script(
 		'publisher-media-kit-tabs-item-block',
-		PUBLISHER_MEDIA_KIT_URL . '/dist/blocks/tabs-item-block.js',
+		PUBLISHER_MEDIA_KIT_URL . 'dist/blocks/tabs-item-block.js',
 		$asset_file['dependencies'],
 		$asset_file['version'],
 		true
