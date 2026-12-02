@@ -8,7 +8,7 @@
 		}
 	],
 	"require": {
-		"php": ">=7.4",
+		"php": ">=8.2",
 		"10up/wp-compat-validation-tool": "dev-trunk"
 	},
 	"autoload": {
@@ -23,7 +23,7 @@
 		"wp-phpunit/wp-phpunit": "^7.1"
 	},
 	"scripts": {
-		"lint": "phpcs . --runtime-set testVersion 7.4-",
+		"lint": "phpcs . --runtime-set testVersion 8.2-",
 		"lint-fix": "phpcbf .",
 		"post-install-cmd": [
 			"./10up-lib/wp-compat-validation-tool/replace-namespace.sh PublisherMediaKitValidator"
