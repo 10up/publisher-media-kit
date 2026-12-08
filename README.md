@@ -22,7 +22,7 @@ Twenty Twenty One default theme | Newspack base theme
 
 ## Requirements
 
-* PHP Requires: 7.4+
+* PHP Requires: 8.2+
 * WordPress Requires at least: 7.0+
 
 ## Theme Compatibility

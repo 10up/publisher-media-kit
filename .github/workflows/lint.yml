@@ -40,7 +40,7 @@ jobs:
 
     - name: PHPCS check
       id: phpcs
-      run: ./vendor/bin/phpcs . --runtime-set testVersion 7.4- --report-checkstyle=${RUNNER_TEMP}/phpcs-report.xml
+      run: ./vendor/bin/phpcs . --runtime-set testVersion 8.2- --report-checkstyle=${RUNNER_TEMP}/phpcs-report.xml
 
     - name: Run JS linting
       if: ${{ steps.changed-files.outputs.any_changed == 'true' }}

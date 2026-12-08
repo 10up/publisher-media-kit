@@ -5,7 +5,7 @@
  * Description:       Pre-configured Media Kit Page using Gutenberg Block Patterns.
  * Version:           1.3.6
  * Requires at least: 7.0
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com
  * License:           GPL v2 or later
@@ -33,7 +33,7 @@ require_once '10up-lib/wp-compat-validation-tool/src/Validator.php';
 $compat_checker = new \PublisherMediaKitValidator\Validator();
 $compat_checker
 	->set_plugin_name( 'Publisher Media Kit' )
-	->set_php_min_required_version( '7.4' );
+	->set_php_min_required_version( '8.2' );
 
 if ( ! $compat_checker->is_plugin_compatible() ) {
 	return;
