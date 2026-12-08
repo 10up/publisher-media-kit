@@ -15,14 +15,12 @@ function register() {
 		return __NAMESPACE__ . "\\$function_name";
 	};
 
-	if ( function_exists( 'register_block_type_from_metadata' ) ) {
-		register_block_type_from_metadata(
-			PUBLISHER_MEDIA_KIT_BLOCKS_PATH . '/tabs', // this is the directory where the block.json is found.
-			[
-				'render_callback' => $n( 'render_tabs_block_callback' ),
-			]
-		);
-	}
+	register_block_type_from_metadata(
+		PUBLISHER_MEDIA_KIT_BLOCKS_PATH . '/tabs', // this is the directory where the block.json is found.
+		[
+			'render_callback' => $n( 'render_tabs_block_callback' ),
+		]
+	);
 
 	// Enqueue assets.
 	add_action( 'enqueue_block_editor_assets', $n( 'enqueue_block_editor_assets' ) );
