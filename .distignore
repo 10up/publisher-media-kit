@@ -3,16 +3,9 @@
 /.github
 /.wordpress-org
 /artifacts
-/bin
 /node_modules
 /release
 /tests
-/assets/css
-/assets/js
-/assets/svg
-
-# Empty scripts webpack writes for the CSS-only entries
-/dist/css/*.js
 
 # Files
 .*
@@ -22,6 +15,7 @@ composer.json
 composer.lock
 CONTRIBUTING.md
 CREDITS.md
+eslint.config.mjs
 LICENSE.md
 package-lock.json
 package.json
@@ -30,3 +24,11 @@ phpstan.neon.dist
 phpunit.xml.dist
 README.md
 webpack.config.js
+
+# Sources of the built assets. assets/images ships: the patterns use it.
+/assets/css
+/assets/js
+/assets/svg
+
+# Empty scripts webpack writes for the CSS-only entries
+/dist/css/*.js

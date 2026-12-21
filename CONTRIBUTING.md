@@ -15,19 +15,18 @@ npm install
 
 ### NPM commands
 
-* `npm run start` (install dependencies)
-* `npm run watch` (start watch on files)
-* `npm run build` (build all files)
-* `npm run format-js` (format JS using eslint)
-* `npm run lint-js` (lint JS)
-* `npm run lint-style` (lint CSS)
-* `npm run test` (run phpunit)
-* `npm run clean-dist` (remove the `dist` folder)
+* `npm run start` (build the assets and rebuild them on change)
+* `npm run build` (build the assets for production)
+* `npm run lint:js` and `npm run lint:css` (lint the JS and SCSS; add `:fix` to fix what can be fixed)
+* `npm run wp-env:test start` (start the test site the PHPUnit and E2E suites use)
+* `npm run test:php` and `npm run test:php:multisite` (run PHPUnit)
+* `npm run test:e2e` (run the Playwright E2E tests)
 
 ### Composer commands
 
-* `composer run lint` (run PHP code sniffer)
-* `composer run lint-fix` (auto correct fixable PHP coding standards errors)
+* `composer lint` (check the PHP coding standards)
+* `composer format` (fix the PHP coding standards errors that can be fixed)
+* `composer phpstan` (run static analysis)
 
 ## Ways to contribute
 
