@@ -1,5 +1,4 @@
 <?php
-// phpcs:ignoreFile
 ?>
 <!-- wp:group {"align":"wide","className":"pmk-stats"} -->
 <div class="wp-block-group alignwide pmk-stats"><!-- wp:columns {"align":"wide"} -->

@@ -25,7 +25,7 @@ CREDITS.md
 LICENSE.md
 package-lock.json
 package.json
-phpcs.xml
+phpcs.xml.dist
 phpunit.xml.dist
 README.md
 webpack.config.js

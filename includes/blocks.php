@@ -49,8 +49,6 @@ function register_blocks() {
  * @return void
  */
 function block_patterns_and_categories() {
-	// phpcs:disable
-
 	// Register block pattern category for Publisher Media Kit.
 	register_block_pattern_category(
 		'publisher-media-kit',
@@ -170,6 +168,4 @@ function block_patterns_and_categories() {
 			'content'     => wp_kses_post( $question_block ),
 		)
 	);
-
-	// phpcs:enable
 }

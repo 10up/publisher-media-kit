@@ -4,6 +4,10 @@
   "scripts": {
     "start": "wp-scripts start",
     "build": "wp-scripts build",
+    "lint:js": "wp-scripts lint-js assets/js includes tests/e2e webpack.config.js",
+    "lint:js:fix": "wp-scripts lint-js assets/js includes tests/e2e webpack.config.js --fix",
+    "lint:css": "wp-scripts lint-style 'assets/css/**/*.scss' 'includes/**/*.scss'",
+    "lint:css:fix": "wp-scripts lint-style 'assets/css/**/*.scss' 'includes/**/*.scss' --fix",
     "wp-env": "wp-env",
     "wp-env:cli": "wp-env run cli --env-cwd=wp-content/plugins/publisher-media-kit",
     "wp-env:test": "wp-env --config=.wp-env.test.json",

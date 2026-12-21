@@ -1,5 +1,4 @@
 <?php
-// phpcs:ignoreFile
 ?>
 <!-- wp:group {"align":"wide","className":"pmk-packages"} -->
 <div class="wp-block-group alignwide pmk-packages"><!-- wp:heading {"textAlign":"center"} -->

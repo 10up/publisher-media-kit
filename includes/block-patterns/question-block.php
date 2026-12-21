@@ -1,5 +1,4 @@
 <?php
-// phpcs:ignoreFile
 ?>
 <!-- wp:group {"align":"wide","className":"pmk-question-block"} -->
 <div class="wp-block-group alignwide pmk-question-block"><!-- wp:heading -->
