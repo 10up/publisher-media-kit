@@ -181,9 +181,9 @@ function create_media_kit_page() {
 		);
 
 		// Insert the post into the database.
-		$post_ID = wp_insert_post( $page );
+		$post_ID = wp_insert_post( $page, true );
 
-		if ( is_wp_error( $post_ID ) || 0 === $post_ID ) {
+		if ( is_wp_error( $post_ID ) ) {
 			throw new \Exception( esc_html( $post_ID->get_error_message() ) );
 		}
 
