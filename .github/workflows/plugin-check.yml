@@ -47,3 +47,5 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: publisher-media-kit
+          # The zip ships vendor/ (the Composer autoloader) but not composer.json, which .distignore leaves out.
+          ignore-codes: missing_composer_json_file
