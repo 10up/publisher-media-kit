@@ -36,14 +36,13 @@ function setup() {
 }
 
 /**
- * Registers the default textdomain.
+ * Loads a translation override from WP_LANG_DIR/publisher-media-kit/. WordPress loads the others itself.
  *
  * @return void
  */
 function i18n() {
 	$locale = apply_filters( 'plugin_locale', get_locale(), 'publisher-media-kit' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 	load_textdomain( 'publisher-media-kit', WP_LANG_DIR . '/publisher-media-kit/publisher-media-kit-' . $locale . '.mo' );
-	load_plugin_textdomain( 'publisher-media-kit', false, plugin_basename( PUBLISHER_MEDIA_KIT_PATH ) . '/languages/' );
 }
 
 /**
