@@ -105,7 +105,9 @@ test.describe( 'Media Kit page created on activation', () => {
 
 		const link = new URL( href as string );
 		expect( link.pathname ).toMatch( /\/wp-admin\/post\.php$/ );
-		expect( link.searchParams.get( 'post' ) ).toBe( String( pages[ 0 ].id ) );
+		expect( link.searchParams.get( 'post' ) ).toBe(
+			String( pages[ 0 ].id )
+		);
 		expect( link.searchParams.get( 'action' ) ).toBe( 'edit' );
 
 		const response = await page.request.get( href as string );

@@ -1,5 +1,3 @@
-<?php
-?>
 <!-- wp:group {"align":"wide","className":"pmk-tabs-table pmk-our-rates"} -->
 <div class="wp-block-group alignwide pmk-tabs-table pmk-our-rates"><!-- wp:tenup/tabs {"tabsTitle":"Our Rates"} -->
 <!-- wp:tenup/tabs-item {"header":"Standard"} -->

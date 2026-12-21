@@ -34,9 +34,7 @@ module.exports = {
 		),
 		// Pages created with 1.2.0's patterns load their images from dist/images/.
 		new CopyWebpackPlugin( {
-			patterns: [
-				{ from: fromRoot( 'assets/images' ), to: 'images' },
-			],
+			patterns: [ { from: fromRoot( 'assets/images' ), to: 'images' } ],
 		} ),
 	],
 };

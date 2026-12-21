@@ -66,7 +66,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - Cover', 'publisher-media-kit' ),
 			'description' => __( 'The main cover image for the Publisher Media Kit page.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $cover ),
 		)
 	);
@@ -80,7 +80,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - Audience Profiles', 'publisher-media-kit' ),
 			'description' => __( 'The 2 column layout showing the audience profiles.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $audience_profiles ),
 		)
 	);
@@ -94,7 +94,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - 5 Column Statics', 'publisher-media-kit' ),
 			'description' => __( 'The 5 column layout showing the statics.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $stats ),
 		)
 	);
@@ -108,7 +108,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - Why Choose Digital', 'publisher-media-kit' ),
 			'description' => __( 'The 3 column layout for why choose digital block.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $why_digital ),
 		)
 	);
@@ -122,7 +122,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - Ad Specs', 'publisher-media-kit' ),
 			'description' => __( 'Ad Specs tabular structure with tabs management.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $digital_ad_specs ),
 		)
 	);
@@ -136,7 +136,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - Our Packages', 'publisher-media-kit' ),
 			'description' => __( 'The our packages layout with a short note and 3 column blocks.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $our_packages ),
 		)
 	);
@@ -150,7 +150,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - Our Rates', 'publisher-media-kit' ),
 			'description' => __( 'Our Rates tabular structure with tabs management.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $our_rates ),
 		)
 	);
@@ -164,7 +164,7 @@ function block_patterns_and_categories() {
 		array(
 			'title'       => __( 'Publisher Media Kit - Still Questions', 'publisher-media-kit' ),
 			'description' => __( 'The block having a contact button if user has still questions.', 'publisher-media-kit' ),
-			'categories'  => [ 'publisher-media-kit' ],
+			'categories'  => array( 'publisher-media-kit' ),
 			'content'     => wp_kses_post( $question_block ),
 		)
 	);

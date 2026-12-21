@@ -1,5 +1,3 @@
-<?php
-?>
 <!-- wp:group {"align":"wide","className":"pmk-why-digital"} -->
 <div class="wp-block-group alignwide pmk-why-digital"><!-- wp:heading {"className":"has-text-align-center"} -->
 <h2 class="wp-block-heading has-text-align-center">Why you should choose digital</h2>

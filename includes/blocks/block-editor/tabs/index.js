@@ -6,7 +6,6 @@
  * WordPress dependencies
  */
 
-/* eslint-disable import/no-extraneous-dependencies */
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -21,8 +20,8 @@ import template from './template';
 const { name } = metadata;
 
 const labels = {
-	title: __('Tabs', 'publisher-media-kit'),
-	description: __('Add tabbed content.', 'publisher-media-kit'),
+	title: __( 'Tabs', 'publisher-media-kit' ),
+	description: __( 'Add tabbed content.', 'publisher-media-kit' ),
 };
 
 export default {

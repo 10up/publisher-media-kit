@@ -48,7 +48,7 @@ class Tabs {
 	 * @return void
 	 */
 	public function setup() {
-		add_filter( 'render_block', [ $this, 'render_tab_navigations' ], 10, 2 );
+		add_filter( 'render_block', array( $this, 'render_tab_navigations' ), 10, 2 );
 	}
 
 	/**
@@ -66,7 +66,6 @@ class Tabs {
 		}
 
 		if ( $block['innerBlocks'] ) {
-
 			$tabs_title = $block['attrs']['tabsTitle'] ?? '';
 			// Add tab navigation controls
 			$tabs = '<div class="tab-control"><div class="tabs-header">
@@ -75,7 +74,6 @@ class Tabs {
 
 			if ( is_array( $block['innerBlocks'] ) ) {
 				foreach ( $block['innerBlocks'] as $inner_block ) {
-
 					$header = $inner_block['attrs']['header'];
 					$id     = 'tab-item-' . sanitize_title_with_dashes( $header );
 
@@ -87,7 +85,6 @@ class Tabs {
 			}
 
 			$block_content = str_replace( '<!-- Tabs Placeholder -->', $tabs, $block_content );
-
 		}
 
 		return $block_content;

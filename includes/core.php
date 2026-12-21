@@ -149,7 +149,6 @@ function create_media_kit_page() {
 	wp_reset_postdata();
 
 	if ( empty( $post_ID ) ) {
-
 		global $wp_version;
 
 		$current_user = wp_get_current_user();
@@ -202,7 +201,7 @@ function create_media_kit_page() {
  * @return array
  */
 function get_enqueue_contexts() {
-	return [ 'admin', 'frontend', 'shared' ];
+	return array( 'admin', 'frontend', 'shared' );
 }
 
 /**
@@ -249,7 +248,7 @@ function scripts() {
 	wp_enqueue_script(
 		'publisher_media_kit_shared',
 		script_url( 'shared', 'shared' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION,
 		true
 	);
@@ -257,7 +256,7 @@ function scripts() {
 	wp_enqueue_script(
 		'publisher_media_kit_frontend',
 		script_url( 'frontend', 'frontend' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION,
 		true
 	);
@@ -273,7 +272,7 @@ function admin_scripts() {
 	wp_enqueue_script(
 		'publisher_media_kit_shared',
 		script_url( 'shared', 'shared' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION,
 		true
 	);
@@ -281,7 +280,7 @@ function admin_scripts() {
 	wp_enqueue_script(
 		'publisher_media_kit_admin',
 		script_url( 'admin', 'admin' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION,
 		true
 	);
@@ -297,7 +296,7 @@ function styles() {
 	wp_enqueue_style(
 		'publisher_media_kit_shared',
 		style_url( 'shared-style', 'shared' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION
 	);
 
@@ -305,14 +304,14 @@ function styles() {
 		wp_enqueue_style(
 			'publisher_media_kit_admin',
 			style_url( 'admin-style', 'admin' ),
-			[],
+			array(),
 			PUBLISHER_MEDIA_KIT_VERSION
 		);
 	} else {
 		wp_enqueue_style(
 			'publisher_media_kit_frontend',
 			style_url( 'style', 'frontend' ),
-			[],
+			array(),
 			PUBLISHER_MEDIA_KIT_VERSION
 		);
 	}
@@ -336,14 +335,14 @@ function admin_styles() {
 	wp_enqueue_style(
 		'publisher_media_kit_shared',
 		style_url( 'shared-style', 'shared' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION
 	);
 
 	wp_enqueue_style(
 		'publisher_media_kit_admin',
 		style_url( 'admin-style', 'admin' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION
 	);
 }

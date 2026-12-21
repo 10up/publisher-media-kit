@@ -1,5 +1,3 @@
-<?php
-?>
 <!-- wp:group {"align":"wide","className":"pmk-packages"} -->
 <div class="wp-block-group alignwide pmk-packages"><!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center">Our Packages</h2>
