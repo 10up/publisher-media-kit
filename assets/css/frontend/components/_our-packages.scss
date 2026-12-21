@@ -1,8 +1,11 @@
+@use "../global/media-queries";
+@use "../global/mixins";
+
 div.wp-block-group.pmk-packages {
 	color: var(--pmk-global-color-primary);
 	margin-bottom: var(--pmk-spacing-components);
 
-	@media (--wp-small) and (--wp-medium-max) {
+	@media #{media-queries.$wp-small} and #{media-queries.$wp-medium-max} {
 
 		.wp-block-column:not(:only-child) {
 			flex-basis: calc(50% - 1.5em) !important; /* !important to override column styles */
@@ -12,7 +15,7 @@ div.wp-block-group.pmk-packages {
 
 	& .wp-block-group__inner-container {
 
-		@mixin has-full-width-background;
+		@include mixins.has-full-width-background;
 
 		padding: var(--pmk-spacing-internal-medium) 0 var(--pmk-spacing-internal-xlarge);
 	}
@@ -46,7 +49,7 @@ div.wp-block-group.pmk-packages {
 		font-size: var(--pmk-text-small-font-size);
 		line-height: var(--pmk-text-small-line-height);
 
-		@mixin has-box-shadow;
+		@include mixins.has-box-shadow;
 
 		padding: var(--pmk-spacing-internal-large) var(--pmk-spacing-internal-medium) var(--pmk-spacing-internal-xlarge);
 
@@ -86,8 +89,8 @@ div.wp-block-group.pmk-packages {
 				display: block;
 				height: 15px;
 				margin-right: var(--pmk-spacing-internal-xsmall);
-				-webkit-mask-image: url("../images/svg/ico-tick.svg");
-				mask-image: url("../images/svg/ico-tick.svg");
+				-webkit-mask-image: url("../../images/svg/ico-tick.svg");
+				mask-image: url("../../images/svg/ico-tick.svg");
 				-webkit-mask-size: 20px 15px;
 				mask-size: 20px 15px;
 				position: relative;

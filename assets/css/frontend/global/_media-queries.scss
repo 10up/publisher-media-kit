@@ -1,0 +1,13 @@
+/*
+ * Media Queries
+ */
+$bp-tiny: "(min-width: 25em)"; /* 400px */
+$bp-small: "(min-width: 30em)"; /* 480px */
+$bp-medium: "(min-width: 48em)"; /* 768px */
+$bp-large: "(min-width: 64em)"; /* 1024px */
+$bp-xlarge: "(min-width: 80em)"; /* 1280px */
+$bp-xxlarge: "(min-width: 90em)"; /* 1440px */
+
+/* WP Core Breakpoints (used for the admin bar for example) */
+$wp-small: "(min-width: 600px)";
+$wp-medium-max: "(max-width: 782px)";

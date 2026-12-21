@@ -1,10 +1,12 @@
+@use "../global/media-queries";
+
 /* Front end only. The editor canvas is an iframe without a .wp-admin body. */
-body:not(.wp-admin, .editor-styles-wrapper) div.wp-block-group.pmk-tabs-table {
+body:not(.wp-admin):not(.editor-styles-wrapper) div.wp-block-group.pmk-tabs-table {
 
 	& .tabs-header {
 		margin-bottom: var(--pmk-spacing-internal-medium);
 
-		@media (--wp-small) {
+		@media #{media-queries.$wp-small} {
 			display: flex;
 			margin-bottom: var(--pmk-spacing-internal-xlarge);
 		}
@@ -54,7 +56,7 @@ div.wp-block-group.pmk-tabs-table {
 		position: relative;
 
 
-		@media (--wp-small) {
+		@media #{media-queries.$wp-small} {
 			font-size: var(--pmk-heading-2-font-size);
 			line-height: var(--pmk-heading-2-line-height);
 			overflow: inherit;
@@ -76,7 +78,7 @@ div.wp-block-group.pmk-tabs-table {
 		overflow-y: hidden;
 		padding-left: 0;
 
-		@media (--wp-small) {
+		@media #{media-queries.$wp-small} {
 			height: var(--tab-item-height);
 			overflow: inherit;
 			padding-left: inherit;
@@ -107,7 +109,7 @@ div.wp-block-group.pmk-tabs-table {
 				top: 0;
 				width: 100%;
 
-				@media (--wp-small) {
+				@media #{media-queries.$wp-small} {
 					bottom: -10px;
 					top: auto;
 				}
@@ -125,7 +127,7 @@ div.wp-block-group.pmk-tabs-table {
 			margin-right: var(--pmk-spacing-internal-large);
 			padding: 0 0 var(--pmk-spacing-internal-small);
 
-			@media (--wp-small) {
+			@media #{media-queries.$wp-small} {
 				font-size: var(--pmk-text-small-font-size);
 				padding: 0;
 			}
@@ -153,7 +155,7 @@ div.wp-block-group.pmk-tabs-table {
 	& .tab-content {
 		font-size: var(--pmk-text-smaller-font-size);
 
-		@media (--wp-small) {
+		@media #{media-queries.$wp-small} {
 			font-size: var(--pmk-text-small-font-size);
 		}
 

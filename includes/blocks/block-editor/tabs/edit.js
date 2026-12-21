@@ -25,7 +25,7 @@ import createFilterableComponent from '../../utils/createFilterableComponent';
 import { editPropsShape } from './props-shape';
 import TEMPLATE from './template';
 
-import './editor.css';
+import './editor.scss';
 
 const FilterableTabsHeader = createFilterableComponent('tenup.tabs.header');
 const FilterableTabsFooter = createFilterableComponent('tenup.tabs.footer');

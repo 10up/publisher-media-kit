@@ -11,6 +11,9 @@
 /assets/js
 /assets/svg
 
+# Empty scripts webpack writes for the CSS-only entries
+/dist/css/*.js
+
 # Files
 .*
 CHANGELOG.md
@@ -25,3 +28,4 @@ package.json
 phpcs.xml
 phpunit.xml.dist
 README.md
+webpack.config.js

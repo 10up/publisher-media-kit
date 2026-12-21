@@ -1,3 +1,5 @@
+@use "../global/media-queries";
+
 div.wp-block-group.pmk-audience-profiles {
 	margin-bottom: var(--pmk-spacing-components);
 	margin-top: 0;
@@ -37,7 +39,7 @@ div.wp-block-group.pmk-audience-profiles {
 
 	& .wp-block-column {
 
-		@media (--wp-medium-max) {
+		@media #{media-queries.$wp-medium-max} {
 			margin-bottom: var(--pmk-spacing-internal-medium);
 		}
 	}

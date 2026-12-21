@@ -1,3 +1,6 @@
+@use "../global/media-queries";
+@use "../global/mixins";
+
 div.wp-block-group.pmk-why-digital {
 	background-color: var(--pmk-global-color-background-focus);
 	color: var(--pmk-global-color-text-on-background);
@@ -6,7 +9,7 @@ div.wp-block-group.pmk-why-digital {
 
 	& .wp-block-group__inner-container {
 
-		@mixin has-full-width-background;
+		@include mixins.has-full-width-background;
 
 	}
 
@@ -34,14 +37,14 @@ div.wp-block-group.pmk-why-digital {
 	& .wp-block-columns {
 		margin-bottom: var(--pmk-spacing-internal-xlarge);
 
-		@media (--wp-medium-max) {
+		@media #{media-queries.$wp-medium-max} {
 			padding: var(--pmk-spacing-internal-large);
 		}
 	}
 
 	& .wp-block-column {
 
-		@media (--wp-medium-max) {
+		@media #{media-queries.$wp-medium-max} {
 			margin-bottom: var(--pmk-spacing-internal-medium);
 		}
 	}
