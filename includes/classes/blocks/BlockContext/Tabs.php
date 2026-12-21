@@ -27,12 +27,14 @@ class Tabs {
 	/**
 	 * Singleton instance
 	 *
-	 * @var $instance Plugin Singleton plugin instance
+	 * @var Tabs|null
 	 */
 	public static $instance = null;
 
 	/**
 	 * Lazy initialize the plugin
+	 *
+	 * @return Tabs
 	 */
 	public static function get_instance() {
 		if ( is_null( self::$instance ) ) {
@@ -54,8 +56,8 @@ class Tabs {
 	/**
 	 * Add Tab Controls
 	 *
-	 * @param  string $block_content The block content.
-	 * @param  array  $block The block data.
+	 * @param string               $block_content The block content.
+	 * @param array<string, mixed> $block         The block data.
 	 * @return string String of rendered HTML.
 	 */
 	public function render_tab_navigations( $block_content, $block ) {

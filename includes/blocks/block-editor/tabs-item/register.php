@@ -9,6 +9,8 @@ namespace PublisherMediaKit\Blocks\TabsItem;
 
 /**
  * Register the block
+ *
+ * @return void
  */
 function register() {
 	$n = function ( $function_name ) {
@@ -30,6 +32,8 @@ function register() {
  * Enqueue the block editor script.
  *
  * The script registers the block and is only needed where the block editor is loaded.
+ *
+ * @return void
  */
 function enqueue_block_editor_assets() {
 	$asset_file = include PUBLISHER_MEDIA_KIT_PATH . 'dist/blocks/tabs-item-block.asset.php';
@@ -46,9 +50,9 @@ function enqueue_block_editor_assets() {
 /**
  * Render callback method for the block
  *
- * @param array  $attributes The blocks attributes.
- * @param string $content    Data returned from InnerBlocks.Content.
- * @param array  $block      Block information such as context.
+ * @param array<string, mixed> $attributes The blocks attributes.
+ * @param string               $content    Data returned from InnerBlocks.Content.
+ * @param \WP_Block            $block      Block information such as context.
  *
  * @return string The rendered block markup.
  */

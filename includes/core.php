@@ -81,6 +81,8 @@ function activate() {
 
 /**
  * Admin Notice with medi-kit page link on activation.
+ *
+ * @return void
  */
 function pmk_admin_notice_notice() {
 
@@ -124,6 +126,8 @@ function deactivate() {
  * A function to create a Publisher Media Kit page automatically.
  * A page will be created with 'pmk-page' meta key.
  * It also checks if a page with 'pmk-page' exists already or not.
+ *
+ * @return void
  *
  * @throws \Exception Throws exception on Media Kit page creation fail.
  */
@@ -197,7 +201,7 @@ function create_media_kit_page() {
 /**
  * The list of knows contexts for enqueuing scripts/styles.
  *
- * @return array
+ * @return string[]
  */
 function get_enqueue_contexts() {
 	return array( 'admin', 'frontend', 'shared' );
@@ -226,7 +230,7 @@ function script_url( $script, $context ) {
  * @param string $stylesheet Stylesheet file name (no .css extension).
  * @param string $context Context for the script ('admin', 'frontend', or 'shared').
  *
- * @return string URL
+ * @return string|WP_Error URL
  */
 function style_url( $stylesheet, $context ) {
 

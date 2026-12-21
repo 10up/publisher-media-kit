@@ -2,6 +2,9 @@
 /**
  * Markup for the Tabs Item block
  *
+ * @var array<string, mixed> $attributes The block's attributes.
+ * @var string               $content    The rendered inner blocks.
+ *
  * @package PublisherMediaKit\Blocks
  */
 
