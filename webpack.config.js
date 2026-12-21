@@ -9,11 +9,8 @@ const fromRoot = ( file ) => path.resolve( process.cwd(), file );
 module.exports = {
 	...defaultConfig,
 	entry: {
-		'js/admin': fromRoot( 'assets/js/admin/admin.js' ),
 		'js/frontend': fromRoot( 'assets/js/frontend/frontend.js' ),
-		'js/shared': fromRoot( 'assets/js/shared/shared.js' ),
 		'css/admin-style': fromRoot( 'assets/css/admin/admin-style.scss' ),
-		'css/shared-style': fromRoot( 'assets/css/shared/shared-style.scss' ),
 		// A source named style.scss would be split out to css/style-style.css.
 		'css/style': fromRoot( 'assets/css/frontend/frontend.scss' ),
 		'blocks/tabs-block': fromRoot(

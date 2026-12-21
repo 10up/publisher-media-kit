@@ -7,6 +7,8 @@
 
 namespace PublisherMediaKit\Blocks\Tabs;
 
+use function PublisherMediaKit\Core\script_url;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -21,10 +23,23 @@ function register() {
 		return __NAMESPACE__ . "\\$function_name";
 	};
 
+	// Switches the tabs on the front end. WordPress enqueues it where the block renders.
+	wp_register_script(
+		'publisher_media_kit_frontend',
+		script_url( 'frontend', 'frontend' ),
+		array(),
+		PUBLISHER_MEDIA_KIT_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	register_block_type_from_metadata(
 		PUBLISHER_MEDIA_KIT_BLOCKS_PATH . '/tabs', // this is the directory where the block.json is found.
 		array(
-			'render_callback' => $n( 'render_tabs_block_callback' ),
+			'render_callback'     => $n( 'render_tabs_block_callback' ),
+			'view_script_handles' => array( 'publisher_media_kit_frontend' ),
 		)
 	);
 

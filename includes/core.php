@@ -25,9 +25,7 @@ function setup() {
 
 	add_action( 'init', $n( 'i18n' ) );
 	add_action( 'init', $n( 'init' ) );
-	add_action( 'wp_enqueue_scripts', $n( 'scripts' ) );
 	add_action( 'wp_enqueue_scripts', $n( 'styles' ) );
-	add_action( 'admin_enqueue_scripts', $n( 'admin_scripts' ) );
 	add_action( 'enqueue_block_assets', $n( 'admin_styles' ) );
 
 	// Hook to allow async or defer on asset loading.
@@ -245,67 +243,11 @@ function style_url( $stylesheet, $context ) {
 }
 
 /**
- * Enqueue scripts for front-end.
- *
- * @return void
- */
-function scripts() {
-
-	wp_enqueue_script(
-		'publisher_media_kit_shared',
-		script_url( 'shared', 'shared' ),
-		array(),
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-
-	wp_enqueue_script(
-		'publisher_media_kit_frontend',
-		script_url( 'frontend', 'frontend' ),
-		array(),
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-}
-
-/**
- * Enqueue scripts for admin.
- *
- * @return void
- */
-function admin_scripts() {
-
-	wp_enqueue_script(
-		'publisher_media_kit_shared',
-		script_url( 'shared', 'shared' ),
-		array(),
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-
-	wp_enqueue_script(
-		'publisher_media_kit_admin',
-		script_url( 'admin', 'admin' ),
-		array(),
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-}
-
-/**
  * Enqueue styles for front-end.
  *
  * @return void
  */
 function styles() {
-
-	wp_enqueue_style(
-		'publisher_media_kit_shared',
-		style_url( 'shared-style', 'shared' ),
-		array(),
-		PUBLISHER_MEDIA_KIT_VERSION
-	);
-
 	if ( is_admin() ) {
 		wp_enqueue_style(
 			'publisher_media_kit_admin',
@@ -337,13 +279,6 @@ function admin_styles() {
 	if ( ! is_admin() ) {
 		return;
 	}
-
-	wp_enqueue_style(
-		'publisher_media_kit_shared',
-		style_url( 'shared-style', 'shared' ),
-		array(),
-		PUBLISHER_MEDIA_KIT_VERSION
-	);
 
 	wp_enqueue_style(
 		'publisher_media_kit_admin',
