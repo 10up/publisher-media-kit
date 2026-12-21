@@ -9,6 +9,10 @@ namespace PublisherMediaKit\Core;
 
 use WP_Error;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Default setup routine
  *

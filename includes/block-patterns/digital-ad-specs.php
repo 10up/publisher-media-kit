@@ -5,6 +5,10 @@
  * @package PublisherMediaKit
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <!-- wp:group {"align":"wide","className":"pmk-tabs-table"} -->
 <div class="wp-block-group alignwide pmk-tabs-table"><!-- wp:tenup/tabs {"tabsTitle":"Digital Ad Specs"} -->

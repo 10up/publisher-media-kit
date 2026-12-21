@@ -7,6 +7,10 @@
 
 namespace PublisherMediaKit\Blocks;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Set up blocks
  *

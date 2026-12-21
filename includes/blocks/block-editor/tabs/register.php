@@ -7,6 +7,10 @@
 
 namespace PublisherMediaKit\Blocks\Tabs;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Register the block
  *

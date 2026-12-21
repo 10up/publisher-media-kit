@@ -15,6 +15,10 @@
  * @package           PublisherMediaKit
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // Useful global constants.
 define( 'PUBLISHER_MEDIA_KIT_VERSION', '1.3.6' );
 define( 'PUBLISHER_MEDIA_KIT_URL', plugin_dir_url( __FILE__ ) );

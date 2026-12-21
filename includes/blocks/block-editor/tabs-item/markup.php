@@ -8,6 +8,10 @@
  * @package PublisherMediaKit\Blocks
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( empty( $attributes['header'] ) ) {
 	return;
 }

@@ -5,6 +5,10 @@
  * @package PublisherMediaKit
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <!-- wp:group {"align":"wide","className":"pmk-why-digital"} -->
 <div class="wp-block-group alignwide pmk-why-digital"><!-- wp:heading {"className":"has-text-align-center"} -->

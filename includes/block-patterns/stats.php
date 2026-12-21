@@ -5,6 +5,10 @@
  * @package PublisherMediaKit
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <!-- wp:group {"align":"wide","className":"pmk-stats"} -->
 <div class="wp-block-group alignwide pmk-stats"><!-- wp:columns {"align":"wide"} -->

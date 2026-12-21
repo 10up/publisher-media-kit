@@ -19,6 +19,10 @@
  */
 namespace PublisherMediaKit\blocks\BlockContext;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Block registry
  */

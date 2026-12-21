@@ -8,6 +8,10 @@
  * @package PublisherMediaKit\Blocks
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <div class="tabs horizontal <?php echo esc_attr( $attributes['className'] ?? '' ); ?>">
 	<!-- Tabs Placeholder -->
