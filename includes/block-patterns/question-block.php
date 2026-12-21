@@ -1,3 +1,11 @@
+<?php
+/**
+ * Block pattern: Contact button for remaining questions.
+ *
+ * @package PublisherMediaKit
+ */
+
+?>
 <!-- wp:group {"align":"wide","className":"pmk-question-block"} -->
 <div class="wp-block-group alignwide pmk-question-block"><!-- wp:heading -->
 <h2 class="wp-block-heading">Still have questions? We can help.</h2>

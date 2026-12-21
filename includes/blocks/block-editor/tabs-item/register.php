@@ -46,8 +46,8 @@ function enqueue_block_editor_assets() {
 /**
  * Render callback method for the block
  *
- * @param array  $attributes The blocks attributes
- * @param string $content    Data returned from InnerBlocks.Content
+ * @param array  $attributes The blocks attributes.
+ * @param string $content    Data returned from InnerBlocks.Content.
  * @param array  $block      Block information such as context.
  *
  * @return string The rendered block markup.

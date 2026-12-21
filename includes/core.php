@@ -41,7 +41,7 @@ function setup() {
  * @return void
  */
 function i18n() {
-	$locale = apply_filters( 'plugin_locale', get_locale(), 'publisher-media-kit' );
+	$locale = apply_filters( 'plugin_locale', get_locale(), 'publisher-media-kit' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 	load_textdomain( 'publisher-media-kit', WP_LANG_DIR . '/publisher-media-kit/publisher-media-kit-' . $locale . '.mo' );
 	load_plugin_textdomain( 'publisher-media-kit', false, plugin_basename( PUBLISHER_MEDIA_KIT_PATH ) . '/languages/' );
 }
@@ -73,8 +73,9 @@ function activate() {
 	// Create a media kit page.
 	add_action( 'publisher_media_kit_init', $n( 'create_media_kit_page' ) );
 
-	// First load the init scripts in case any rewrite functionality is being loaded
+	// First load the init scripts in case any rewrite functionality is being loaded.
 	init();
+	// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules -- Runs once on activation, after the init scripts.
 	flush_rewrite_rules();
 }
 
@@ -127,7 +128,7 @@ function deactivate() {
  * @throws \Exception Throws exception on Media Kit page creation fail.
  */
 function create_media_kit_page() {
-	// WP_Query arguments
+	// WP_Query arguments.
 	$args = array(
 		'post_type'      => array( 'page' ),
 		'post_status'    => array( 'publish', 'pending', 'draft', 'auto-draft', 'future', 'private' ),
@@ -145,29 +146,27 @@ function create_media_kit_page() {
 	$query   = new \WP_Query( $args );
 	$post_ID = $query->posts[0] ?? '';
 
-	// Restore original Post Data
+	// Restore original Post Data.
 	wp_reset_postdata();
 
 	if ( empty( $post_ID ) ) {
-		global $wp_version;
-
 		$current_user = wp_get_current_user();
 
 		// Get block patterns to insert in a page.
 		ob_start();
 
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'cover-esperanza.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'audience-profiles.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'stats.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'why-digital.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'digital-ad-specs.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'our-packages.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'our-rates.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'question-block.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/cover-esperanza.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/audience-profiles.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/stats.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/why-digital.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/digital-ad-specs.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/our-packages.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/our-rates.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/question-block.php';
 
 		$pmk_page_content = ob_get_clean();
 
-		// create post object
+		// Create the post object.
 		$page = array(
 			'post_title'   => __( 'Media Kit', 'publisher-media-kit' ),
 			'post_status'  => 'draft',
@@ -177,7 +176,7 @@ function create_media_kit_page() {
 			'post_content' => wp_kses_post( $pmk_page_content ),
 		);
 
-		// insert the post into the database
+		// Insert the post into the database.
 		$post_ID = wp_insert_post( $page );
 
 		if ( is_wp_error( $post_ID ) || 0 === $post_ID ) {
@@ -207,8 +206,8 @@ function get_enqueue_contexts() {
 /**
  * Generate an URL to a script, taking into account whether SCRIPT_DEBUG is enabled.
  *
- * @param string $script Script file name (no .js extension)
- * @param string $context Context for the script ('admin', 'frontend', or 'shared')
+ * @param string $script Script file name (no .js extension).
+ * @param string $context Context for the script ('admin', 'frontend', or 'shared').
  *
  * @return string|WP_Error URL
  */
@@ -224,8 +223,8 @@ function script_url( $script, $context ) {
 /**
  * Generate an URL to a stylesheet, taking into account whether SCRIPT_DEBUG is enabled.
  *
- * @param string $stylesheet Stylesheet file name (no .css extension)
- * @param string $context Context for the script ('admin', 'frontend', or 'shared')
+ * @param string $stylesheet Stylesheet file name (no .css extension).
+ * @param string $context Context for the script ('admin', 'frontend', or 'shared').
  *
  * @return string URL
  */

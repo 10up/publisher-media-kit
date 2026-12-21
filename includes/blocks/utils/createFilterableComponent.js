@@ -6,7 +6,7 @@ import { applyFilters } from '@wordpress/hooks';
 /**
  * Ensures that children is always an array so we can spread.
  *
- * @param {(Function|Array)} children The child component(s)
+ * @param {import('react').ReactNode} children The child component(s).
  *
  * @return {Array} The list of children
  */
@@ -18,7 +18,7 @@ function prepareChildren( children ) {
  * Create a filtered area component
  *
  * @param {string} filterName The name of the filter to create
- * @return {Function} The component
+ * @return {import('react').ComponentType} The component
  */
 export default function createFilterableComponent( filterName ) {
 	return ( { children, blockProps } ) => {

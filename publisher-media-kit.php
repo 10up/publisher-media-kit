@@ -28,9 +28,9 @@ if ( ! is_readable( __DIR__ . '/10up-lib/wp-compat-validation-tool/src/Validator
 	return;
 }
 
-require_once '10up-lib/wp-compat-validation-tool/src/Validator.php';
+require_once __DIR__ . '/10up-lib/wp-compat-validation-tool/src/Validator.php';
 
-$compat_checker = new \PublisherMediaKitValidator\Validator();
+$compat_checker = new \PublisherMediaKitValidator\Validator(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Existing global; renaming it could break code that reads it.
 $compat_checker
 	->set_plugin_name( 'Publisher Media Kit' )
 	->set_php_min_required_version( '8.2' );
@@ -45,9 +45,9 @@ if ( file_exists( PUBLISHER_MEDIA_KIT_PATH . 'vendor/autoload.php' ) ) {
 }
 
 // Include files.
-require_once PUBLISHER_MEDIA_KIT_INC . '/core.php';
-// Block Editor
-require_once PUBLISHER_MEDIA_KIT_INC . '/blocks.php';
+require_once PUBLISHER_MEDIA_KIT_PATH . 'includes/core.php';
+// Block Editor.
+require_once PUBLISHER_MEDIA_KIT_PATH . 'includes/blocks.php';
 
 // Activation/Deactivation.
 register_activation_hook( __FILE__, '\PublisherMediaKit\Core\activate' );
@@ -55,7 +55,7 @@ register_deactivation_hook( __FILE__, '\PublisherMediaKit\Core\deactivate' );
 
 // Bootstrap.
 PublisherMediaKit\Core\setup();
-// Blocks
+// Blocks.
 PublisherMediaKit\Blocks\setup();
 
 /*

@@ -84,8 +84,8 @@ const TabsEdit = ( props ) => {
 	};
 
 	useEffect( () => {
-		// eslint-disable-next-line prettier/prettier
-		const firstBlock = innerBlocks.length > 0 ? innerBlocks[0].clientId : null;
+		const firstBlock =
+			innerBlocks.length > 0 ? innerBlocks[ 0 ].clientId : null;
 
 		// When last tab item is deleted
 		if ( innerBlocks.length < 1 && tabCount > innerBlocks.length ) {

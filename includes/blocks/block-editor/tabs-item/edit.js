@@ -58,8 +58,12 @@ const TabsItemEdit = ( props ) => {
 							'publisher-media-kit'
 						) }
 						onChange={ ( newHeader ) => {
-							// eslint-disable-next-line prettier/prettier
-							setAttributes({ header: decodeEntities(newHeader).replace( /<\/?[a-z][^>]*?>/gi, ' ' ) });
+							setAttributes( {
+								header: decodeEntities( newHeader ).replace(
+									/<\/?[a-z][^>]*?>/gi,
+									' '
+								),
+							} );
 						} }
 						allowedFormats={ [] }
 					/>

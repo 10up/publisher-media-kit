@@ -55,11 +55,9 @@ function block_patterns_and_categories() {
 		array( 'label' => __( 'Publisher Media Kit', 'publisher-media-kit' ) )
 	);
 
-	global $wp_version;
-
 	// Register block pattern for cover image.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'cover-esperanza.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/cover-esperanza.php';
 	$cover = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/cover-pattern',
@@ -73,7 +71,7 @@ function block_patterns_and_categories() {
 
 	// Register block pattern for audience profiles.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'audience-profiles.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/audience-profiles.php';
 	$audience_profiles = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/audience-profiles',
@@ -87,7 +85,7 @@ function block_patterns_and_categories() {
 
 	// Register block pattern for 5 column statics block.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'stats.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/stats.php';
 	$stats = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/five-column-statics',
@@ -101,7 +99,7 @@ function block_patterns_and_categories() {
 
 	// Register block pattern for 3 column why choose digital.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'why-digital.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/why-digital.php';
 	$why_digital = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/why-choose-digital',
@@ -115,7 +113,7 @@ function block_patterns_and_categories() {
 
 	// Register block pattern for tabs with table structure for Ad specs.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'digital-ad-specs.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/digital-ad-specs.php';
 	$digital_ad_specs = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/tabs-table-ad-specs',
@@ -129,7 +127,7 @@ function block_patterns_and_categories() {
 
 	// Register block pattern for our packages section.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'our-packages.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/our-packages.php';
 	$our_packages = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/our-packages',
@@ -143,7 +141,7 @@ function block_patterns_and_categories() {
 
 	// Register block pattern for tabs with table structure for Our rates.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'our-rates.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/our-rates.php';
 	$our_rates = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/tabs-table-our-rates',
@@ -157,7 +155,7 @@ function block_patterns_and_categories() {
 
 	// Register block pattern for still questions contact us block.
 	ob_start();
-	include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'question-block.php';
+	include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/question-block.php';
 	$question_block = ob_get_clean();
 	register_block_pattern(
 		'publisher-media-kit/still-questions',

@@ -21,7 +21,7 @@ import { plus } from '@wordpress/icons';
  * @param {string}        [props.buttonText] Text to display in the Button.
  * @param {string|object} [props.icon]       The icon to use. Defaults to an SVG icon, Dashicons are not loaded in the editor canvas.
  * @param {string}        [props.label]      The label of the Button.
- * @return {Function} The component.
+ * @return {import('react').JSX.Element} The rendered component.
  */
 const CustomBlockAppender = ( {
 	rootClientId,

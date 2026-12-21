@@ -5,9 +5,8 @@
  * @package PublisherMediaKit\Blocks
  */
 
-$class_name = ( ! empty( $attributes['className'] ) ) ? $attributes['className'] : '';
 ?>
-<div class="tabs horizontal <?php echo esc_attr( $class_name ); ?>">
+<div class="tabs horizontal <?php echo esc_attr( $attributes['className'] ?? '' ); ?>">
 	<!-- Tabs Placeholder -->
 	<div class="tab-group">
 		<?php echo wp_kses_post( $content ); ?>

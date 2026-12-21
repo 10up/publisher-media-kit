@@ -1,3 +1,11 @@
+<?php
+/**
+ * Block pattern: Audience stats in five columns.
+ *
+ * @package PublisherMediaKit
+ */
+
+?>
 <!-- wp:group {"align":"wide","className":"pmk-stats"} -->
 <div class="wp-block-group alignwide pmk-stats"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"className":"pmk-stats-column"} -->

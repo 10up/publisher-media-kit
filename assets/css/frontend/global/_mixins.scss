@@ -9,7 +9,7 @@
 @mixin has-full-width-background {
 	position: relative;
 
-	& > * {
+	> * {
 		position: relative;
 		z-index: 1;
 	}

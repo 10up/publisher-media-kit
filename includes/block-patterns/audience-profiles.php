@@ -1,3 +1,11 @@
+<?php
+/**
+ * Block pattern: Audience profiles in two columns.
+ *
+ * @package PublisherMediaKit
+ */
+
+?>
 <!-- wp:group {"align":"wide","className":"pmk-audience-profiles"} -->
 <div class="wp-block-group alignwide pmk-audience-profiles"><!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center">Audience Profiles</h2>
