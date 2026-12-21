@@ -20,16 +20,16 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
-    "@wordpress/e2e-test-utils-playwright": "3.3.0",
-    "@wordpress/env": "12.2.0",
+    "@playwright/test": "1.66.1",
+    "@wordpress/e2e-test-utils-playwright": "3.5.1",
+    "@wordpress/env": "12.4.1",
     "@wordpress/scripts": "38.0.1",
     "copy-webpack-plugin": "14.0.0"
   },
   "dependencies": {
     "@10up/component-tabs": "^2.0.1",
     "@wordpress/icons": "^21.2.1",
-    "classnames": "^2.3.1",
+    "classnames": "^2.5.1",
     "prop-types": "^15.8.1"
   }
 }
