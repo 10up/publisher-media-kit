@@ -47,5 +47,8 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: publisher-media-kit
-          # The zip ships vendor/ (the Composer autoloader) but not composer.json, which .distignore leaves out.
-          ignore-codes: missing_composer_json_file
+          # missing_composer_json_file: the zip ships vendor/ (the Composer autoloader) but not composer.json, which .distignore leaves out.
+          # EnqueuedStylesScope: the patterns are core blocks with pmk-* classes, so PHP can't tell which pages need their styles.
+          ignore-codes: |
+            missing_composer_json_file
+            EnqueuedStylesScope
