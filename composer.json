@@ -35,10 +35,10 @@
 		"lint": "phpcs --standard=phpcs.xml.dist",
 		"phpstan": "phpstan analyse --memory-limit=2G",
 		"post-install-cmd": [
-			"./10up-lib/wp-compat-validation-tool/replace-namespace.sh PublisherMediaKitValidator"
+			"./10up-lib/wp-compat-validation-tool/replace-namespace.sh PublisherMediaKitValidator publisher-media-kit"
 		],
 		"post-update-cmd": [
-			"./10up-lib/wp-compat-validation-tool/replace-namespace.sh PublisherMediaKitValidator"
+			"./10up-lib/wp-compat-validation-tool/replace-namespace.sh PublisherMediaKitValidator publisher-media-kit"
 		]
 	},
 	"config": {
