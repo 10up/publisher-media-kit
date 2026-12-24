@@ -1,4 +1,4 @@
-@import "@10up/component-tabs";
+@use "../../../../node_modules/@10up/component-tabs/dist/index";
 
 :root {
 	--c-appender-button-bg: #000;
@@ -14,9 +14,9 @@
 
 .wp-block[data-type="tenup/tabs"] {
 
-	& .tab-group {
+	.tab-group {
 
-		& > .block-editor-inner-blocks .wp-block[data-type="tenup/tabs-item"] {
+		> .block-editor-inner-blocks .wp-block[data-type="tenup/tabs-item"] {
 
 			&.has-child-selected,
 			&.is-selected {
@@ -24,7 +24,7 @@
 			}
 		}
 
-		& .tab-header {
+		.tab-header {
 			align-items: center;
 			background-color: var(--c-white);
 			box-sizing: border-box;
@@ -38,7 +38,7 @@
 			text-align: center;
 			top: calc(calc(-1 * var(--tab-item-height)) + 2px);
 
-			& .rich-text {
+			.rich-text {
 				line-height: 1.2;
 				position: relative;
 				text-align: center;
@@ -49,7 +49,7 @@
 
 	&:not(.has-child-selected) {
 
-		& .wp-block-tenup-tabs {
+		.wp-block-tenup-tabs {
 
 			&.components-tab-panel__tabs-item-is-editing .tab-group > .block-editor-inner-blocks .wp-block[data-type="tenup/tabs-item"] {
 
@@ -67,7 +67,7 @@
 		}
 	}
 
-	& .components-button {
+	.components-button {
 		font-family: unset;
 		font-size: unset;
 	}
@@ -75,25 +75,25 @@
 
 .wp-block-tenup-tabs {
 
-	& .tab-group > .block-editor-inner-blocks {
+	.tab-group > .block-editor-inner-blocks {
 
-		& > .block-editor-block-list__layout {
+		> .block-editor-block-list__layout {
 
-			& > .wp-block {
+			> .wp-block {
 
-				& ~ .wp-block {
+				~ .wp-block {
 					display: none;
 				}
 			}
 		}
 
-		& .wp-block[data-type="tenup/tabs-item"] {
+		.wp-block[data-type="tenup/tabs-item"] {
 			display: none;
 			margin-top: 0;
 		}
 	}
 
-	& .tab-item {
+	.tab-item {
 		border: 1px solid var(--c-gray);
 		display: inline-block;
 		height: var(--tab-item-height);
@@ -102,9 +102,9 @@
 		width: var(--tab-item-width);
 	}
 
-	& .components-tab-panel__tabs-item {
+	.components-tab-panel__tabs-item {
 
-		& .components-button {
+		.components-button {
 			border-radius: 0;
 		}
 
@@ -135,29 +135,29 @@
 		}
 	}
 
-	& .add-tab-button {
+	.add-tab-button {
 		margin-left: 6px;
 		margin-top: 11px;
 	}
 
-	& .components-tab-panel__tabs {
+	.components-tab-panel__tabs {
 
-		& .components-text-control__input {
+		.components-text-control__input {
 			margin-left: 5px;
 		}
 
-		& .untitled {
+		.untitled {
 			color: var(--c-placeholder-text);
 		}
 	}
 
 	&.components-tab-panel__tabs-item-is-editing .components-tab-panel__tabs {
 
-		& > :not(.is-active) {
+		> :not(.is-active) {
 			border-bottom-color: var(--c-gray) !important;
 		}
 
-		& .is-active {
+		.is-active {
 			border-bottom-color: var(--c-white) !important;
 		}
 	}

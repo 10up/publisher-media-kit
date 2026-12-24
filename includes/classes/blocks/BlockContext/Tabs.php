@@ -19,6 +19,10 @@
  */
 namespace PublisherMediaKit\blocks\BlockContext;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Block registry
  */
@@ -27,12 +31,14 @@ class Tabs {
 	/**
 	 * Singleton instance
 	 *
-	 * @var $instance Plugin Singleton plugin instance
+	 * @var Tabs|null
 	 */
 	public static $instance = null;
 
 	/**
 	 * Lazy initialize the plugin
+	 *
+	 * @return Tabs
 	 */
 	public static function get_instance() {
 		if ( is_null( self::$instance ) ) {
@@ -48,34 +54,32 @@ class Tabs {
 	 * @return void
 	 */
 	public function setup() {
-		add_filter( 'render_block', [ $this, 'render_tab_navigations' ], 10, 2 );
+		add_filter( 'render_block', array( $this, 'render_tab_navigations' ), 10, 2 );
 	}
 
 	/**
 	 * Add Tab Controls
 	 *
-	 * @param  string $block_content The block content.
-	 * @param  array  $block The block data.
+	 * @param string               $block_content The block content.
+	 * @param array<string, mixed> $block         The block data.
 	 * @return string String of rendered HTML.
 	 */
 	public function render_tab_navigations( $block_content, $block ) {
 
-		// Bail early if not Tabs block
+		// Bail early if not Tabs block.
 		if ( 'tenup/tabs' !== $block['blockName'] ) {
 			return $block_content;
 		}
 
 		if ( $block['innerBlocks'] ) {
-
 			$tabs_title = $block['attrs']['tabsTitle'] ?? '';
-			// Add tab navigation controls
+			// Add tab navigation controls.
 			$tabs = '<div class="tab-control"><div class="tabs-header">
 				<h2 class="tab-title">' . esc_html( $tabs_title ) . '</h2>
 				<ul class="tab-list" role="tablist">';
 
 			if ( is_array( $block['innerBlocks'] ) ) {
 				foreach ( $block['innerBlocks'] as $inner_block ) {
-
 					$header = $inner_block['attrs']['header'];
 					$id     = 'tab-item-' . sanitize_title_with_dashes( $header );
 
@@ -87,7 +91,6 @@ class Tabs {
 			}
 
 			$block_content = str_replace( '<!-- Tabs Placeholder -->', $tabs, $block_content );
-
 		}
 
 		return $block_content;

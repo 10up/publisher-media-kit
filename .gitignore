@@ -1,35 +1,24 @@
-node_modules
-bower_components
-release
-vendor
-10up-lib
-.idea
-*.log
+# Dependencies (10up-lib/ is installed by Composer)
+/node_modules/
+/vendor/
+/10up-lib/
 
-# Project Files
-dist
+# Build output
+/dist/
 
-# Editors
-*.esproj
-*.tmproj
-*.tmproject
-tmtags
-.*.sw[a-z]
-*.un~
-Session.vim
-*.swp
+# Release packages
+/release/
+/publisher-media-kit.zip
 
-# Mac OSX
-.DS_Store
-._*
-.Spotlight-V100
-.Trashes
+# Test output
+/artifacts/
+/tests/_output/*
+!/tests/_output/.gitkeep
+.phpunit.result.cache
 
-# Windows
-Thumbs.db
-Desktop.ini
-
-# Tests
-/artifacts
-tests/.phpunit.result.cache
+# Local overrides
+.wp-env.override.json
 .wp-env.test.override.json
+
+# OS files
+.DS_Store

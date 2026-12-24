@@ -1,25 +1,28 @@
 /**
  * WordPress dependencies
  */
-import { createBlock, createBlocksFromInnerBlocksTemplate } from '@wordpress/blocks';
+import {
+	createBlock,
+	createBlocksFromInnerBlocksTemplate,
+} from '@wordpress/blocks';
 
 const transforms = {
 	from: [
 		{
 			type: 'block',
-			blocks: ['tenup/accordion'],
-			__experimentalConvert: (blocks) => {
+			blocks: [ 'tenup/accordion' ],
+			__experimentalConvert: ( blocks ) => {
 				const innerBlocksTemplate = blocks.innerBlocks.map(
-					({ attributes, innerBlocks }) => [
+					( { attributes, innerBlocks } ) => [
 						'tenup/tabs-item',
 						{ ...attributes },
 						innerBlocks,
-					],
+					]
 				);
 				return createBlock(
 					'tenup/tabs',
 					{},
-					createBlocksFromInnerBlocksTemplate(innerBlocksTemplate),
+					createBlocksFromInnerBlocksTemplate( innerBlocksTemplate )
 				);
 			},
 		},
@@ -27,19 +30,19 @@ const transforms = {
 	to: [
 		{
 			type: 'block',
-			blocks: ['tenup/accordion'],
-			__experimentalConvert: (blocks) => {
+			blocks: [ 'tenup/accordion' ],
+			__experimentalConvert: ( blocks ) => {
 				const innerBlocksTemplate = blocks.innerBlocks.map(
-					({ attributes, innerBlocks }) => [
+					( { attributes, innerBlocks } ) => [
 						'tenup/accordion-item',
 						{ ...attributes },
 						innerBlocks,
-					],
+					]
 				);
 				return createBlock(
 					'tenup/accordion',
 					{},
-					createBlocksFromInnerBlocksTemplate(innerBlocksTemplate),
+					createBlocksFromInnerBlocksTemplate( innerBlocksTemplate )
 				);
 			},
 		},

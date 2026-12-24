@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 
 export const propsShape = {
-	attributes: PropTypes.shape({
+	attributes: PropTypes.shape( {
 		header: PropTypes.string.isRequired,
-	}).isRequired,
+	} ).isRequired,
 };
 
 export const editPropsShape = {

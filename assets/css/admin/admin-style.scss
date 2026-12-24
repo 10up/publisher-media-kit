@@ -1,0 +1,14 @@
+/**
+ * PublisherMediaKit - Admin only styles
+ * https://project-website.tld
+ *
+ */
+
+/* Global custom properties */
+@use "../frontend/global";
+
+/* Components */
+@use "../frontend/components";
+
+/* Editor specific styles */
+@use "editor-style";

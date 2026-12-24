@@ -9,6 +9,10 @@ namespace PublisherMediaKit\Core;
 
 use WP_Error;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Default setup routine
  *
@@ -21,9 +25,7 @@ function setup() {
 
 	add_action( 'init', $n( 'i18n' ) );
 	add_action( 'init', $n( 'init' ) );
-	add_action( 'wp_enqueue_scripts', $n( 'scripts' ) );
 	add_action( 'wp_enqueue_scripts', $n( 'styles' ) );
-	add_action( 'admin_enqueue_scripts', $n( 'admin_scripts' ) );
 	add_action( 'enqueue_block_assets', $n( 'admin_styles' ) );
 
 	// Hook to allow async or defer on asset loading.
@@ -36,14 +38,13 @@ function setup() {
 }
 
 /**
- * Registers the default textdomain.
+ * Loads a translation override from WP_LANG_DIR/publisher-media-kit/. WordPress loads the others itself.
  *
  * @return void
  */
 function i18n() {
-	$locale = apply_filters( 'plugin_locale', get_locale(), 'publisher-media-kit' );
+	$locale = apply_filters( 'plugin_locale', get_locale(), 'publisher-media-kit' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 	load_textdomain( 'publisher-media-kit', WP_LANG_DIR . '/publisher-media-kit/publisher-media-kit-' . $locale . '.mo' );
-	load_plugin_textdomain( 'publisher-media-kit', false, plugin_basename( PUBLISHER_MEDIA_KIT_PATH ) . '/languages/' );
 }
 
 /**
@@ -73,13 +74,16 @@ function activate() {
 	// Create a media kit page.
 	add_action( 'publisher_media_kit_init', $n( 'create_media_kit_page' ) );
 
-	// First load the init scripts in case any rewrite functionality is being loaded
+	// First load the init scripts in case any rewrite functionality is being loaded.
 	init();
+	// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules -- Runs once on activation, after the init scripts.
 	flush_rewrite_rules();
 }
 
 /**
  * Admin Notice with medi-kit page link on activation.
+ *
+ * @return void
  */
 function pmk_admin_notice_notice() {
 
@@ -124,10 +128,12 @@ function deactivate() {
  * A page will be created with 'pmk-page' meta key.
  * It also checks if a page with 'pmk-page' exists already or not.
  *
+ * @return void
+ *
  * @throws \Exception Throws exception on Media Kit page creation fail.
  */
 function create_media_kit_page() {
-	// WP_Query arguments
+	// WP_Query arguments.
 	$args = array(
 		'post_type'      => array( 'page' ),
 		'post_status'    => array( 'publish', 'pending', 'draft', 'auto-draft', 'future', 'private' ),
@@ -145,30 +151,27 @@ function create_media_kit_page() {
 	$query   = new \WP_Query( $args );
 	$post_ID = $query->posts[0] ?? '';
 
-	// Restore original Post Data
+	// Restore original Post Data.
 	wp_reset_postdata();
 
 	if ( empty( $post_ID ) ) {
-
-		global $wp_version;
-
 		$current_user = wp_get_current_user();
 
 		// Get block patterns to insert in a page.
 		ob_start();
 
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'cover-esperanza.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'audience-profiles.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'stats.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'why-digital.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'digital-ad-specs.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'our-packages.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'our-rates.php';
-		include_once PUBLISHER_MEDIA_KIT_BLOCK_PATTERS . 'question-block.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/cover-esperanza.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/audience-profiles.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/stats.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/why-digital.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/digital-ad-specs.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/our-packages.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/our-rates.php';
+		include_once PUBLISHER_MEDIA_KIT_PATH . 'includes/block-patterns/question-block.php';
 
 		$pmk_page_content = ob_get_clean();
 
-		// create post object
+		// Create the post object.
 		$page = array(
 			'post_title'   => __( 'Media Kit', 'publisher-media-kit' ),
 			'post_status'  => 'draft',
@@ -178,10 +181,10 @@ function create_media_kit_page() {
 			'post_content' => wp_kses_post( $pmk_page_content ),
 		);
 
-		// insert the post into the database
-		$post_ID = wp_insert_post( $page );
+		// Insert the post into the database.
+		$post_ID = wp_insert_post( $page, true );
 
-		if ( is_wp_error( $post_ID ) || 0 === $post_ID ) {
+		if ( is_wp_error( $post_ID ) ) {
 			throw new \Exception( esc_html( $post_ID->get_error_message() ) );
 		}
 
@@ -199,17 +202,17 @@ function create_media_kit_page() {
 /**
  * The list of knows contexts for enqueuing scripts/styles.
  *
- * @return array
+ * @return string[]
  */
 function get_enqueue_contexts() {
-	return [ 'admin', 'frontend', 'shared' ];
+	return array( 'admin', 'frontend', 'shared' );
 }
 
 /**
  * Generate an URL to a script, taking into account whether SCRIPT_DEBUG is enabled.
  *
- * @param string $script Script file name (no .js extension)
- * @param string $context Context for the script ('admin', 'frontend', or 'shared')
+ * @param string $script Script file name (no .js extension).
+ * @param string $context Context for the script ('admin', 'frontend', or 'shared').
  *
  * @return string|WP_Error URL
  */
@@ -225,10 +228,10 @@ function script_url( $script, $context ) {
 /**
  * Generate an URL to a stylesheet, taking into account whether SCRIPT_DEBUG is enabled.
  *
- * @param string $stylesheet Stylesheet file name (no .css extension)
- * @param string $context Context for the script ('admin', 'frontend', or 'shared')
+ * @param string $stylesheet Stylesheet file name (no .css extension).
+ * @param string $context Context for the script ('admin', 'frontend', or 'shared').
  *
- * @return string URL
+ * @return string|WP_Error URL
  */
 function style_url( $stylesheet, $context ) {
 
@@ -240,79 +243,23 @@ function style_url( $stylesheet, $context ) {
 }
 
 /**
- * Enqueue scripts for front-end.
- *
- * @return void
- */
-function scripts() {
-
-	wp_enqueue_script(
-		'publisher_media_kit_shared',
-		script_url( 'shared', 'shared' ),
-		[],
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-
-	wp_enqueue_script(
-		'publisher_media_kit_frontend',
-		script_url( 'frontend', 'frontend' ),
-		[],
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-}
-
-/**
- * Enqueue scripts for admin.
- *
- * @return void
- */
-function admin_scripts() {
-
-	wp_enqueue_script(
-		'publisher_media_kit_shared',
-		script_url( 'shared', 'shared' ),
-		[],
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-
-	wp_enqueue_script(
-		'publisher_media_kit_admin',
-		script_url( 'admin', 'admin' ),
-		[],
-		PUBLISHER_MEDIA_KIT_VERSION,
-		true
-	);
-}
-
-/**
  * Enqueue styles for front-end.
  *
  * @return void
  */
 function styles() {
-
-	wp_enqueue_style(
-		'publisher_media_kit_shared',
-		style_url( 'shared-style', 'shared' ),
-		[],
-		PUBLISHER_MEDIA_KIT_VERSION
-	);
-
 	if ( is_admin() ) {
 		wp_enqueue_style(
 			'publisher_media_kit_admin',
 			style_url( 'admin-style', 'admin' ),
-			[],
+			array(),
 			PUBLISHER_MEDIA_KIT_VERSION
 		);
 	} else {
 		wp_enqueue_style(
 			'publisher_media_kit_frontend',
 			style_url( 'style', 'frontend' ),
-			[],
+			array(),
 			PUBLISHER_MEDIA_KIT_VERSION
 		);
 	}
@@ -334,16 +281,9 @@ function admin_styles() {
 	}
 
 	wp_enqueue_style(
-		'publisher_media_kit_shared',
-		style_url( 'shared-style', 'shared' ),
-		[],
-		PUBLISHER_MEDIA_KIT_VERSION
-	);
-
-	wp_enqueue_style(
 		'publisher_media_kit_admin',
 		style_url( 'admin-style', 'admin' ),
-		[],
+		array(),
 		PUBLISHER_MEDIA_KIT_VERSION
 	);
 }

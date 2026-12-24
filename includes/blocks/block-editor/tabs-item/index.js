@@ -5,7 +5,7 @@
 /**
  * WordPress dependencies
  */
-/* eslint-disable import/no-extraneous-dependencies */
+
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -18,8 +18,8 @@ import metadata from './block.json';
 const { name } = metadata;
 
 const labels = {
-	title: __('Tabs Item', 'publisher-media-kit'),
-	description: __('Add a new tab.', 'publisher-media-kit'),
+	title: __( 'Tabs Item', 'publisher-media-kit' ),
+	description: __( 'Add a new tab.', 'publisher-media-kit' ),
 };
 
 export default {

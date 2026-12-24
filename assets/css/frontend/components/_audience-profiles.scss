@@ -1,8 +1,10 @@
+@use "../global/media-queries";
+
 div.wp-block-group.pmk-audience-profiles {
 	margin-bottom: var(--pmk-spacing-components);
 	margin-top: 0;
 
-	& h2 {
+	h2 {
 		border-bottom: 1px solid var(--pmk-global-color-border);
 		font-size: var(--pmk-heading-2-font-size);
 		font-weight: var(--pmk-font-weight-normal);
@@ -12,7 +14,7 @@ div.wp-block-group.pmk-audience-profiles {
 		padding-bottom: var(--pmk-spacing-internal-xsmall);
 	}
 
-	& .wp-block-image {
+	.wp-block-image {
 		align-items: center;
 		background-color: var(--pmk-global-color-background-focus);
 		border-radius: 50%;
@@ -24,20 +26,20 @@ div.wp-block-group.pmk-audience-profiles {
 		width: 14.6875rem; /* 235px */
 	}
 
-	& p {
+	p {
 		font-size: var(--pmk-text-base-font-size);
 		line-height: var(--pmk-text-base-line-height);
 		margin-top: var(--pmk-spacing-related);
 	}
 
-	& figure {
+	figure {
 		max-height: 8.5625rem; /* 137px */
 		max-width: 8.5625rem; /* 137px */
 	}
 
-	& .wp-block-column {
+	.wp-block-column {
 
-		@media (--wp-medium-max) {
+		@media #{media-queries.$wp-medium-max} {
 			margin-bottom: var(--pmk-spacing-internal-medium);
 		}
 	}

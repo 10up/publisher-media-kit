@@ -19,7 +19,10 @@ test.describe( 'Media Kit block patterns', () => {
 	} ) => {
 		// What admin.createNewPost() does, minus its wait for the iframed
 		// canvas: the editor isn't iframed on every supported WordPress version.
-		await admin.visitAdminPage( 'post-new.php', 'post_title=Test+Block+Pattern' );
+		await admin.visitAdminPage(
+			'post-new.php',
+			'post_title=Test+Block+Pattern'
+		);
 		await editor.setPreferences( 'core/edit-post', {
 			welcomeGuide: false,
 			fullscreenMode: false,
@@ -29,12 +32,16 @@ test.describe( 'Media Kit block patterns', () => {
 		// releases label it "Block Inserter".
 		await page
 			.getByRole( 'region', { name: 'Editor top bar' } )
-			.getByRole( 'button', { name: /^(Toggle block inserter|Block Inserter)$/ } )
+			.getByRole( 'button', {
+				name: /^(Toggle block inserter|Block Inserter)$/,
+			} )
 			.click();
 
 		const library = page.getByRole( 'region', { name: 'Block Library' } );
 		await library.getByRole( 'tab', { name: 'Patterns' } ).click();
-		await library.getByRole( 'tab', { name: 'Publisher Media Kit' } ).click();
+		await library
+			.getByRole( 'tab', { name: 'Publisher Media Kit' } )
+			.click();
 
 		await expect(
 			page.getByRole( 'option', { name: 'Publisher Media Kit - Cover' } )

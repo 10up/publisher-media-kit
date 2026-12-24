@@ -1,8 +1,11 @@
+@use "../global/media-queries";
+@use "../global/mixins";
+
 div.wp-block-group.pmk-packages {
 	color: var(--pmk-global-color-primary);
 	margin-bottom: var(--pmk-spacing-components);
 
-	@media (--wp-small) and (--wp-medium-max) {
+	@media #{media-queries.$wp-small} and #{media-queries.$wp-medium-max} {
 
 		.wp-block-column:not(:only-child) {
 			flex-basis: calc(50% - 1.5em) !important; /* !important to override column styles */
@@ -10,21 +13,21 @@ div.wp-block-group.pmk-packages {
 		}
 	}
 
-	& .wp-block-group__inner-container {
+	.wp-block-group__inner-container {
 
-		@mixin has-full-width-background;
+		@include mixins.has-full-width-background;
 
 		padding: var(--pmk-spacing-internal-medium) 0 var(--pmk-spacing-internal-xlarge);
 	}
 
-	& h2 {
+	h2 {
 		color: var(--pmk-global-color-text-on-background);
 		font-size: var(--pmk-heading-2-font-size);
 		font-weight: var(--pmk-font-weight-normal);
 		line-height: var(--pmk-heading-2-line-height);
 	}
 
-	& p {
+	p {
 		color: var(--pmk-global-color-text-on-background-secondary);
 		font-size: var(--pmk-text-small-font-size);
 		line-height: var(--pmk-text-small-line-height);
@@ -32,36 +35,36 @@ div.wp-block-group.pmk-packages {
 		max-width: 80%;
 	}
 
-	& .wp-block-columns {
+	.wp-block-columns {
 		flex-wrap: wrap;
 	}
 
-	& .pmk-packages-columns {
+	.pmk-packages-columns {
 		justify-content: center;
 	}
 
-	& .wp-block-column {
+	.wp-block-column {
 		display: flex;
 		flex-direction: column;
 		font-size: var(--pmk-text-small-font-size);
 		line-height: var(--pmk-text-small-line-height);
 
-		@mixin has-box-shadow;
+		@include mixins.has-box-shadow;
 
 		padding: var(--pmk-spacing-internal-large) var(--pmk-spacing-internal-medium) var(--pmk-spacing-internal-xlarge);
 
-		& h3 {
+		h3 {
 			font-size: var(--pmk-heading-4-font-size);
 			line-height: var(--pmk-heading-4-line-height);
 			margin-bottom: var(--pmk-spacing-internal-medium);
 		}
 
-		& p {
+		p {
 			color: var(--pmk-global-color-secondary);
 			max-width: unset;
 		}
 
-		& ul {
+		ul {
 			color: var(--pmk-global-color-secondary);
 			flex-grow: 1;
 			font-size: var(--pmk-text-smaller-font-size);
@@ -71,7 +74,7 @@ div.wp-block-group.pmk-packages {
 			padding: 0;
 		}
 
-		& li {
+		li {
 			align-items: center;
 			display: flex;
 			margin-bottom: var(--pmk-spacing-internal-medium);
@@ -86,21 +89,21 @@ div.wp-block-group.pmk-packages {
 				display: block;
 				height: 15px;
 				margin-right: var(--pmk-spacing-internal-xsmall);
-				-webkit-mask-image: url("../images/svg/ico-tick.svg");
-				mask-image: url("../images/svg/ico-tick.svg");
+				-webkit-mask-image: url(../../images/svg/ico-tick.svg);
+				mask-image: url(../../images/svg/ico-tick.svg);
 				-webkit-mask-size: 20px 15px;
 				mask-size: 20px 15px;
 				position: relative;
 				width: 20px;
 			}
 
-			& strong {
+			strong {
 				margin-right: 3px;
 			}
 		}
 	}
 
-	& .pmk-big-font {
+	.pmk-big-font {
 		border-top: 1px solid var(--pmk-global-color-border);
 		color: var(--pmk-global-color-secondary);
 		font-size: var(--pmk-text-large-font-size);
